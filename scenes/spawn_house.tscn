@@ -1,0 +1,217 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/house.gd" id="1_house"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.8, 0.72, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.55, 0.49, 0.41, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Roof"]
+albedo_color = Color(0.38, 0.22, 0.15, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(9, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="Col_Floor"]
+size = Vector3(9, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_Porch"]
+size = Vector3(2.4, 0.14, 4.4)
+
+[sub_resource type="BoxShape3D" id="Col_Porch"]
+size = Vector3(2.4, 0.14, 4.4)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWall"]
+size = Vector3(0.3, 3.2, 8)
+
+[sub_resource type="BoxShape3D" id="Col_BackWall"]
+size = Vector3(0.3, 3.2, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_SideWall"]
+size = Vector3(9, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Col_SideWall"]
+size = Vector3(9, 3.2, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_FrontWing"]
+size = Vector3(0.3, 3.2, 2.9)
+
+[sub_resource type="BoxShape3D" id="Col_FrontWing"]
+size = Vector3(0.3, 3.2, 2.9)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorHeader"]
+size = Vector3(0.3, 0.7, 2.2)
+
+[sub_resource type="BoxShape3D" id="Col_DoorHeader"]
+size = Vector3(0.3, 0.7, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Roof"]
+size = Vector3(9.6, 0.25, 8.6)
+
+[sub_resource type="BoxShape3D" id="Col_Roof"]
+size = Vector3(9.6, 0.25, 8.6)
+
+[sub_resource type="BoxMesh" id="Mesh_Table"]
+size = Vector3(1.5, 0.75, 2.6)
+
+[sub_resource type="BoxShape3D" id="Col_Table"]
+size = Vector3(1.5, 0.75, 2.6)
+
+[sub_resource type="BoxMesh" id="Mesh_Crate"]
+size = Vector3(2.4, 0.7, 1.1)
+
+[sub_resource type="BoxShape3D" id="Col_Crate"]
+size = Vector3(2.4, 0.7, 1.1)
+
+[node name="SpawnHouse" type="Node3D"]
+script = ExtResource("1_house")
+
+[node name="Structure" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_Floor")
+material_override = SubResource("Mat_Floor")
+
+[node name="FloorCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("Col_Floor")
+
+[node name="PorchMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.07, 0)
+mesh = SubResource("Mesh_Porch")
+material_override = SubResource("Mat_Wood")
+
+[node name="PorchCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.07, 0)
+shape = SubResource("Col_Porch")
+
+[node name="BackWallMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 1.8, 0)
+mesh = SubResource("Mesh_BackWall")
+material_override = SubResource("Mat_Wall")
+
+[node name="BackWallCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 1.8, 0)
+shape = SubResource("Col_BackWall")
+
+[node name="NorthWallMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -3.85)
+mesh = SubResource("Mesh_SideWall")
+material_override = SubResource("Mat_Wall")
+
+[node name="NorthWallCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -3.85)
+shape = SubResource("Col_SideWall")
+
+[node name="SouthWallMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 3.85)
+mesh = SubResource("Mesh_SideWall")
+material_override = SubResource("Mat_Wall")
+
+[node name="SouthWallCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 3.85)
+shape = SubResource("Col_SideWall")
+
+[node name="FrontLeftMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 1.8, -2.55)
+mesh = SubResource("Mesh_FrontWing")
+material_override = SubResource("Mat_Wall")
+
+[node name="FrontLeftCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 1.8, -2.55)
+shape = SubResource("Col_FrontWing")
+
+[node name="FrontRightMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 1.8, 2.55)
+mesh = SubResource("Mesh_FrontWing")
+material_override = SubResource("Mat_Wall")
+
+[node name="FrontRightCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 1.8, 2.55)
+shape = SubResource("Col_FrontWing")
+
+[node name="DoorHeaderMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 3.05, 0)
+mesh = SubResource("Mesh_DoorHeader")
+material_override = SubResource("Mat_Wood")
+
+[node name="DoorHeaderCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 3.05, 0)
+shape = SubResource("Col_DoorHeader")
+
+[node name="RoofMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.52, 0)
+mesh = SubResource("Mesh_Roof")
+material_override = SubResource("Mat_Roof")
+
+[node name="RoofCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.52, 0)
+shape = SubResource("Col_Roof")
+
+[node name="TableMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.57, 0.2)
+mesh = SubResource("Mesh_Table")
+material_override = SubResource("Mat_Wood")
+
+[node name="TableCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.57, 0.2)
+shape = SubResource("Col_Table")
+
+[node name="CrateMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, -2.75)
+mesh = SubResource("Mesh_Crate")
+material_override = SubResource("Mat_Wood")
+
+[node name="CrateCol" type="CollisionShape3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, -2.75)
+shape = SubResource("Col_Crate")
+
+[node name="InteriorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 2.4
+omni_range = 10.0
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Point1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.22, -0.5)
+
+[node name="Point2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.22, 0.3)
+
+[node name="Point3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.22, 1.1)
+
+[node name="Point4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.16, -2.7)
+
+[node name="Point5" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.16, -2.8)
+
+[node name="Point6" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.48, 2.2)
+
+[node name="Point7" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.48, 2.5)
+
+[node name="Point8" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.48, -1.4)
+
+[node name="Point9" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.45, -1.2)
+
+[node name="Point10" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.45, 1.3)
